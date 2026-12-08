@@ -1278,6 +1278,95 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .rd-movcode:hover b{background-size:100% 1px}
 @media (min-width:761px){.rodape p{flex:1}}
 
+/* =================== ajustes de altura (revisao de responsividade) =================
+   telas de notebook tem pouca altura (1366x652 com as barras do navegador). Cada secao de tela cheia
+   tem que caber abaixo do topo fixo, entao os tamanhos grandes passam a respeitar a altura (svh) e nao so
+   a largura. Fica num arquivo so, por ultimo, pra sobrepor o que vinha antes. */
+
+/* ---------- capa ---------- */
+@media (min-width:761px){
+  /* o "Portfolio" nao pode comer mais que ~30% da altura */
+  .mh{font-size:min(20vw,300px,30svh)}
+  .capa{padding-top:clamp(74px,12svh,84px)}
+  .chamada b{font-size:min(clamp(24px,2.3vw,32px),4.6svh)}
+  .chamadas,.capa-lado{padding-bottom:clamp(18px,4.4svh,56px)}
+  .assinatura{font-size:min(clamp(40px,4.4vw,62px),8.6svh)}
+  .capa-foto{height:min(80%,820px,45vw,calc(100svh - 150px))}
+}
+/* notebook baixo: as chamadas ficam so com o nome, e o texto do lado aperta */
+@media (min-width:761px) and (max-height:820px){
+  .chamada span{display:none}
+  .chamada{padding:min(12px,1.5svh) 0 min(11px,1.4svh)}
+  .chamadas>p{margin-bottom:8px}
+  .capa-texto{margin-bottom:16px;font-size:min(clamp(16px,1.35vw,19px),2.7svh)}
+  .btn{min-height:44px}
+  .seta-nome{width:min(clamp(110px,10vw,150px),17svh)}
+}
+
+/* ---------- meus trabalhos: o sumario cabe numa tela ---------- */
+@media (min-width:761px){
+  .indice{padding:clamp(40px,8svh,120px) var(--gut) clamp(44px,8svh,120px)}
+  .indice-tit{font-size:clamp(56px,min(9.4vw,14svh),148px)}
+  .indice-topo{margin-bottom:clamp(20px,min(3.6vw,4svh),52px)}
+  .area{padding:clamp(10px,min(1.7vw,2.1svh),24px) 0}
+  .area-nome>span{font-size:clamp(30px,min(4.7vw,6.6svh),72px)}
+}
+
+/* ---------- videos: o titulo nunca passa por baixo dos aparelhos ---------- */
+@media (min-width:1100px){
+  .vid-topo{container-type:inline-size;min-width:0}
+  /* "comerciais" tem ~4,9 em: 19cqi e o maior que cabe na coluna */
+  .vid-tit{font-size:min(clamp(60px,min(6.6vw,14svh),124px),19cqi)}
+}
+
+/* ---------- cases: artes maiores e mais perto do aparelho ---------- */
+.caso{--ps:calc(var(--ch) * .48)}
+.p1{--x:-.73;--y:-.2}
+.p2{--x:-.42;--y:.22}
+.p3{--x:.37;--y:-.14}
+.p4{--x:.6;--y:.27}
+.p5{--x:.77;--y:-.24}
+.caso-4 .p1{--x:-.73;--y:-.15}
+.caso-4 .p2{--x:-.43;--y:.24}
+.caso-4 .p3{--x:.43;--y:-.19}
+.caso-4 .p4{--x:.73;--y:.18}
+.caso-pv .cp{top:calc(50% + var(--y) * var(--ch) - var(--ps) * .625)}
+.caso-pv{--ps:calc(var(--ch) * .44)}
+.caso-pv .p1{--y:-.13}.caso-pv .p2{--y:.2}.caso-pv .p3{--y:-.17}.caso-pv .p4{--y:.15}
+@media (max-width:760px){
+  .caso{--ps:calc(var(--ch) * .42)}
+  .caso-pv{--ps:calc(var(--ch) * .38)}
+  .p1{--x:-.31;--y:-.42}
+  .p5{--x:.31;--y:-.44}
+  .p2{--x:-.33;--y:.1}
+  .p3{--x:.33;--y:.02}
+  .p4{--x:.02;--y:.5}
+  .caso-4 .p1{--x:-.31;--y:-.42}
+  .caso-4 .p2{--x:.32;--y:-.44}
+  .caso-4 .p3{--x:-.32;--y:.32}
+  .caso-4 .p4{--x:.32;--y:.28}
+  .caso-pv .p1{--y:-.45}.caso-pv .p2{--y:-.47}.caso-pv .p3{--y:.35}.caso-pv .p4{--y:.31}
+}
+
+/* ---------- logotipos: discos menores e a secao mais enxuta ---------- */
+.logos-sec{padding:clamp(56px,9svh,120px) var(--gut) clamp(56px,9svh,120px)}
+.lg-topo{margin-bottom:clamp(28px,5svh,64px)}
+.lg-tit{font-size:clamp(46px,min(5.4vw,11svh),96px)}
+.lg-grade{max-width:1040px;row-gap:clamp(24px,4svh,48px)}
+.lg-giro{width:min(100%,190px,24svh)}
+.lg-nome{margin-top:clamp(10px,1.6svh,16px);font-size:clamp(16px,1.2vw,19px)}
+@media (max-width:760px){.lg-giro{width:min(100%,140px)}}
+
+/* ---------- contato: sem a faixa, e cabendo numa tela ---------- */
+.contato-sec{padding:clamp(56px,11svh,150px) var(--gut) clamp(56px,11svh,140px)}
+.ct-tit{font-size:clamp(52px,min(7.2vw,12.5svh),132px)}
+@media (max-width:760px){
+  .contato-sec{padding:64px var(--gut) 64px}
+  .ct-tit{font-size:clamp(40px,11vw,60px)}
+}
+/* olho dos logotipos nao quebra em duas linhas no celular estreito */
+@media (max-width:420px){.lg-topo .caso-olho{font-size:11px;letter-spacing:.12em;gap:8px}.lg-topo .caso-olho i{width:22px}}
+
 </style>
 </head>
 <body>
@@ -1432,8 +1521,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 <a class="ct-link" href="https://www.instagram.com/amanda.creator__/" target="_blank" rel="noopener"><img src="assets/deco/instagram.svg" alt="" aria-hidden="true"><span class="ct-rot">Instagram</span><span class="ct-val">@amanda.creator__</span><svg class="ct-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
 </div>
 <a class="ct-cta" href="https://wa.me/5516994508895?text=Oi%2C%20Amanda!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"><span class="ct-cta-in"><span>Vamos trabalhar juntos!</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
-</div>
-<div class="ct-faixa" aria-hidden="true"><div class="ct-trilho"><div class="ct-grupo"><span>Social media</span><i aria-hidden="true">&#10022;</i><span>Design</span><i aria-hidden="true">&#10022;</i><span>V&iacute;deo</span><i aria-hidden="true">&#10022;</i><span>Stop motion</span><i aria-hidden="true">&#10022;</i><span>Logotipos</span><i aria-hidden="true">&#10022;</i><span>Social media</span><i aria-hidden="true">&#10022;</i><span>Design</span><i aria-hidden="true">&#10022;</i><span>V&iacute;deo</span><i aria-hidden="true">&#10022;</i><span>Stop motion</span><i aria-hidden="true">&#10022;</i><span>Logotipos</span><i aria-hidden="true">&#10022;</i></div><div class="ct-grupo"><span>Social media</span><i aria-hidden="true">&#10022;</i><span>Design</span><i aria-hidden="true">&#10022;</i><span>V&iacute;deo</span><i aria-hidden="true">&#10022;</i><span>Stop motion</span><i aria-hidden="true">&#10022;</i><span>Logotipos</span><i aria-hidden="true">&#10022;</i><span>Social media</span><i aria-hidden="true">&#10022;</i><span>Design</span><i aria-hidden="true">&#10022;</i><span>V&iacute;deo</span><i aria-hidden="true">&#10022;</i><span>Stop motion</span><i aria-hidden="true">&#10022;</i><span>Logotipos</span><i aria-hidden="true">&#10022;</i></div></div></div></section>
+</div></section>
 </main>
 <footer class="rodape"><p>&copy; 2026 Amanda C&aacute;lita &middot; Social Media, Design e V&iacute;deo</p><a class="rd-movcode" href="https://movcode.com.br" target="_blank" rel="noopener">Um site <b>MovCode</b></a><a class="rd-topo" href="#inicio">Voltar ao topo<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></a></footer>
 
