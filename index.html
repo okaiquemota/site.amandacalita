@@ -1367,6 +1367,27 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 /* olho dos logotipos nao quebra em duas linhas no celular estreito */
 @media (max-width:420px){.lg-topo .caso-olho{font-size:11px;letter-spacing:.12em;gap:8px}.lg-topo .caso-olho i{width:22px}}
 @media (min-width:761px){.indice{padding-bottom:clamp(36px,7svh,120px)}}
+/* logotipos no celular: carrossel lateral, com o proximo aparecendo na borda */
+.lg-barra{display:none}
+@media (max-width:760px){
+  .lg-grade{display:flex;gap:14px;max-width:none;margin-inline:calc(var(--gut) * -1);padding:18px var(--gut) 10px;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lg-grade::-webkit-scrollbar{display:none}
+  .lg-item{flex:0 0 clamp(138px,40vw,180px);scroll-snap-align:start}
+  .lg-giro{width:100%}
+  .lg-grade:has(.lg-item:hover) .lg-item:not(:hover){opacity:1}
+  .lg-barra{display:flex;align-items:center;margin-top:22px}
+  .lg-trilho{position:relative;flex:1;height:3px;border-radius:3px;background:rgba(15,13,55,.1);overflow:hidden}
+  .lg-trilho i{position:absolute;inset:0 auto 0 0;width:calc(var(--lg-w,.4) * 100%);border-radius:inherit;background:var(--pink);
+    translate:calc(var(--lg-p,0) * (100% / var(--lg-w,.4) - 100%)) 0;transition:width .3s}
+  .lg-dica{display:inline-flex;align-items:center;gap:6px;font:400 10.5px/1 Lexend,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.55;white-space:nowrap;overflow:hidden;max-width:220px;padding-left:16px;transition:opacity .4s,max-width .7s var(--suave) .2s,padding .7s var(--suave) .2s}
+  .lg-dica svg{width:14px;height:14px;animation:lg-cutuca 1.6s var(--suave) infinite}
+  .lg-barra.mexeu .lg-dica{opacity:0;max-width:0;padding-left:0}
+  .js .logos-sec:not(.visto) .lg-barra{opacity:0}
+  .logos-sec.visto .lg-barra{animation:linha .8s var(--suave) 1s backwards}
+}
+@keyframes lg-cutuca{50%{translate:5px 0}}
+@media (prefers-reduced-motion:reduce){.lg-dica svg{animation:none}}
 
 </style>
 </head>
@@ -1511,7 +1532,8 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 <h2 class="lg-tit"><span class="ct-l">Logotipos</span> <span class="ct-l"><em>desenvolvidos</em></span></h2>
 <p class="lg-sub">Marcas para restaurantes, farm&aacute;cias, varejo e comunica&ccedil;&atilde;o.</p>
 </div>
-<ul class="lg-grade"><li class="lg-item" style="--i:0"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Barraki Comidas Caseiras"><img src="assets/img/logo-barraki.webp" alt="Logotipo Barraki Comidas Caseiras" style="--z:1.05" loading="lazy" decoding="async"></button></div><p class="lg-nome">Barraki</p><p class="lg-ramo">Comidas caseiras</p></li><li class="lg-item" style="--i:1"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Da Lu Bacchi Farmacia de Manipulacao"><img src="assets/img/logo-dalubacchi.webp" alt="Logotipo Da Lu Bacchi Farmacia de Manipulacao" style="--z:1" loading="lazy" decoding="async"></button></div><p class="lg-nome">Da Lu Bacchi</p><p class="lg-ramo">Farm&aacute;cia de manipula&ccedil;&atilde;o</p></li><li class="lg-item" style="--i:2"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Tonho BBQ"><img src="assets/img/logo-tonho.webp" alt="Logotipo Tonho BBQ" style="--z:1" loading="lazy" decoding="async"></button></div><p class="lg-nome">Tonho BBQ</p><p class="lg-ramo">Restaurante e petiscaria</p></li><li class="lg-item" style="--i:3"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Drogaria Atacadao Medicamentos"><img src="assets/img/logo-drogaria.webp" alt="Logotipo Drogaria Atacadao Medicamentos" style="--z:0.9" loading="lazy" decoding="async"></button></div><p class="lg-nome">Drogaria Atacad&atilde;o</p><p class="lg-ramo">Medicamentos</p></li><li class="lg-item" style="--i:4"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Umani Burguer"><img src="assets/img/logo-umani.webp" alt="Logotipo Umani Burguer" style="--z:0.84" loading="lazy" decoding="async"></button></div><p class="lg-nome">Umani Burguer</p><p class="lg-ramo">Hamburgueria</p></li><li class="lg-item" style="--i:5"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Atacadao Eletronicos"><img src="assets/img/logo-atacadao-eletronicos.webp" alt="Logotipo Atacadao Eletronicos" style="--z:1.25" loading="lazy" decoding="async"></button></div><p class="lg-nome">Atacad&atilde;o Eletr&ocirc;nicos</p><p class="lg-ramo">Eletr&ocirc;nicos no atacado</p></li><li class="lg-item" style="--i:6"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Emporio Barraki Comidas Caseiras"><img src="assets/img/logo-emporio.webp" alt="Logotipo Emporio Barraki Comidas Caseiras" style="--z:1.12" loading="lazy" decoding="async"></button></div><p class="lg-nome">Emp&oacute;rio Barraki</p><p class="lg-ramo">Comidas caseiras</p></li><li class="lg-item" style="--i:7"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Agencia POV"><img src="assets/img/logo-pov.webp" alt="Logotipo Agencia POV" style="--z:1" loading="lazy" decoding="async"></button></div><p class="lg-nome">Ag&ecirc;ncia POV</p><p class="lg-ramo">Comunica&ccedil;&atilde;o</p></li></ul></section>
+<ul class="lg-grade"><li class="lg-item" style="--i:0"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Barraki Comidas Caseiras"><img src="assets/img/logo-barraki.webp" alt="Logotipo Barraki Comidas Caseiras" style="--z:1.05" loading="lazy" decoding="async"></button></div><p class="lg-nome">Barraki</p><p class="lg-ramo">Comidas caseiras</p></li><li class="lg-item" style="--i:1"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Da Lu Bacchi Farmacia de Manipulacao"><img src="assets/img/logo-dalubacchi.webp" alt="Logotipo Da Lu Bacchi Farmacia de Manipulacao" style="--z:1" loading="lazy" decoding="async"></button></div><p class="lg-nome">Da Lu Bacchi</p><p class="lg-ramo">Farm&aacute;cia de manipula&ccedil;&atilde;o</p></li><li class="lg-item" style="--i:2"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Tonho BBQ"><img src="assets/img/logo-tonho.webp" alt="Logotipo Tonho BBQ" style="--z:1" loading="lazy" decoding="async"></button></div><p class="lg-nome">Tonho BBQ</p><p class="lg-ramo">Restaurante e petiscaria</p></li><li class="lg-item" style="--i:3"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Drogaria Atacadao Medicamentos"><img src="assets/img/logo-drogaria.webp" alt="Logotipo Drogaria Atacadao Medicamentos" style="--z:0.9" loading="lazy" decoding="async"></button></div><p class="lg-nome">Drogaria Atacad&atilde;o</p><p class="lg-ramo">Medicamentos</p></li><li class="lg-item" style="--i:4"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Umani Burguer"><img src="assets/img/logo-umani.webp" alt="Logotipo Umani Burguer" style="--z:0.84" loading="lazy" decoding="async"></button></div><p class="lg-nome">Umani Burguer</p><p class="lg-ramo">Hamburgueria</p></li><li class="lg-item" style="--i:5"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Atacadao Eletronicos"><img src="assets/img/logo-atacadao-eletronicos.webp" alt="Logotipo Atacadao Eletronicos" style="--z:1.25" loading="lazy" decoding="async"></button></div><p class="lg-nome">Atacad&atilde;o Eletr&ocirc;nicos</p><p class="lg-ramo">Eletr&ocirc;nicos no atacado</p></li><li class="lg-item" style="--i:6"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Emporio Barraki Comidas Caseiras"><img src="assets/img/logo-emporio.webp" alt="Logotipo Emporio Barraki Comidas Caseiras" style="--z:1.12" loading="lazy" decoding="async"></button></div><p class="lg-nome">Emp&oacute;rio Barraki</p><p class="lg-ramo">Comidas caseiras</p></li><li class="lg-item" style="--i:7"><div class="lg-giro"><button type="button" class="arte lg-disco" aria-label="Ampliar: Logotipo Agencia POV"><img src="assets/img/logo-pov.webp" alt="Logotipo Agencia POV" style="--z:1" loading="lazy" decoding="async"></button></div><p class="lg-nome">Ag&ecirc;ncia POV</p><p class="lg-ramo">Comunica&ccedil;&atilde;o</p></li></ul>
+<div class="lg-barra" aria-hidden="true"><span class="lg-trilho"><i></i></span><span class="lg-dica">Arraste para o lado<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></section>
 <section class="s contato-sec" id="contato"><div class="ct-fundo" aria-hidden="true"><i class="ct-bolha b1"></i><i class="ct-bolha b2"></i></div>
 <div class="ct-miolo">
 <p class="caso-olho"><span>Contato</span><i aria-hidden="true"></i><span>Vamos criar</span></p>
@@ -2168,6 +2190,21 @@ zoom.addEventListener('touchend', e => {
     });
     zona.addEventListener('pointerleave', () => { cta.style.setProperty('--mx', '0px'); cta.style.setProperty('--my', '0px'); });
   }
+})();
+
+// ---------- logotipos no celular: a barrinha acompanha o carrossel ----------
+(() => {
+  const grade = document.querySelector('.lg-grade'), barra = document.querySelector('.lg-barra');
+  if (!grade || !barra) return;
+  const conta = () => {
+    const sobra = grade.scrollWidth - grade.clientWidth;
+    barra.style.setProperty('--lg-w', sobra > 0 ? (grade.clientWidth / grade.scrollWidth).toFixed(3) : 1);
+    barra.style.setProperty('--lg-p', sobra > 0 ? (grade.scrollLeft / sobra).toFixed(3) : 0);
+    if (grade.scrollLeft > 24) barra.classList.add('mexeu');
+  };
+  grade.addEventListener('scroll', conta, { passive: true });
+  addEventListener('resize', conta);
+  conta();
 })();
 
 </script>
